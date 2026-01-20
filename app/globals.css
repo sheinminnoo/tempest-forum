@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
+/* ===============================
+   Tempest Forum – Design Tokens
+   =============================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core backgrounds */
+  --background: #05061b; /* Secondary – deepest navy (app background) */
+  --surface: #081338; /* Primary – cards, navbar, panels */
+
+  /* Text */
+  --foreground: #f8fafc; /* Soft white (better than pure white) */
+  --muted: #9aa4bf; /* Muted blue-grey */
+
+  /* Brand / main */
+  --accent: #0092ef; /* Main brand blue */
+  --accent-hover: #0077c8; /* Darker blue hover */
+
+  /* Borders / dividers */
+  --border: #1b2559;
+
+  /* Status */
+  --success: #22c55e;
+  --warning: #facc15;
+  --error: #ef4444;
 }
 
+/* Expose tokens to Tailwind utilities */
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+
+  --color-border: var(--border);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Base styles */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans, system-ui);
 }
